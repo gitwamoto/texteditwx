@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 # texteditwx.py
 # by Yukiharu Iwamoto
-# 2026/11/28 5:47:17 PM
+# 2026/11/30 10:01:04 AM
 
-version = "2026/11/28 5:47:17 PM"
+version = "2026/11/30 10:01:04 AM"
 
 import sys
 
@@ -380,6 +380,9 @@ def weekday_appended_str(string):
     def insert_weekday(
         m,
     ):  # マッチするたびに呼び出され、日付に曜日を付加した文字列を返す関数
+        if m.end() < len(m.string) and re.match(" *[（(]", m.string[m.end():]):
+            print(m.string[m.end():])
+            return m[0]  # 変更せずにそのまま返す
         try:
             if m["year"]:
                 y = int(m["year"])
@@ -391,7 +394,7 @@ def weekday_appended_str(string):
             return m[0]
 
     return re.sub(
-        "(?P<date>(?:(?P<year>[0-9０-９]+)[/年])?(?P<month>[0-9０-９]+)[/月](?P<day>[0-9０-９]+)日?)(?! *[（(])",
+        "(?P<date>(?:(?P<year>[0-9０-９]+)[/年])?(?P<month>[0-9０-９]+)[/月](?P<day>[0-9０-９]+)日?)",
         insert_weekday,
         string,
     )
