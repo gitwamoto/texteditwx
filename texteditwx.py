@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 # texteditwx.py
 # by Yukiharu Iwamoto
-# 2026/11/30 10:01:04 AM
+# 2026/12/2 6:36:37 PM
 
-version = "2026/11/30 10:01:04 AM"
+version = "2026/12/2 6:36:37 PM"
 
 import sys
 
@@ -5321,7 +5321,7 @@ class FrameMain(wx.Frame):
             ) as md:
                 md.ShowModal()
             return
-        m = re.search(b"version\\s*=\\s*'([0-9/ :APM]+)'\n", s[0])
+        m = re.search(b"version\\s*=\\s*['\"]([0-9/ :APM]+)['\"]\n", s[0])
         if m is not None and time_str_a_is_newer_than_b(a=m[1].decode(s[1]), b=version):
             p = correct_file_name_in_unicode(
                 os.path.realpath(decode_if_necessary(__file__))
